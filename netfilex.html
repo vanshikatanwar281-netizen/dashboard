@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Netflix Catalog Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#F2F3F5;--sf:#FFFFFF;--tx:#17181C;--mu:#5A6070;--gr:#DADDE3;--red:#D40812;--am:#E0A020;--bar:#8A91A0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101012;--sf:#1B1B1F;--tx:#F3F0EA;--mu:#A4A9B4;--gr:#34353A;--red:#E50914;--am:#F2B84B;--bar:#7C8494;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101012;--sf:#1B1B1F;--tx:#F3F0EA;--mu:#A4A9B4;--gr:#34353A;--red:#E50914;--am:#F2B84B;--bar:#7C8494;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:32px 20px 48px}
+header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:24px}
+h1{font:700 40px/1.1 'Space Grotesk',sans-serif;margin:0}header p{margin:6px 0 0;color:var(--mu)}
+.seg{display:flex;border:2px solid var(--gr);border-radius:10px;overflow:hidden}
+.seg button{font:600 15px Inter,sans-serif;padding:10px 18px;border:0;background:transparent;color:var(--tx);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}.seg button:focus-visible{outline:3px solid var(--am);outline-offset:-3px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.k{background:var(--sf);border-left:6px solid var(--red);padding:16px 20px;border-radius:6px}
+.k b{display:block;font:700 36px/1.1 'Space Grotesk',sans-serif}.k span{color:var(--mu);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.p{background:var(--sf);border-radius:6px;padding:20px;grid-column:span 6;min-width:0}.w7{grid-column:span 7}.w5{grid-column:span 5}
+.p h2{font:700 20px 'Space Grotesk',sans-serif;margin:0}.p small{color:var(--mu);display:block;margin:2px 0 12px}
+svg{width:100%;height:auto;display:block}svg text{font-family:Inter,sans-serif;fill:var(--tx);font-size:14px}svg .m{fill:var(--mu)}
+.r{fill:var(--red)}.a{fill:var(--am)}.b{fill:var(--bar)}.ln{stroke:var(--gr);stroke-width:1}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.p,.w7,.w5{grid-column:span 12}h1{font-size:30px}}
+</style></head><body><main>
+<header><div><h1>Netflix catalog dashboard</h1><p>8,807 titles added through September 2021. Use the filter to switch between movies and TV shows.</p></div>
+<div class="seg" role="group" aria-label="Filter by type"><button data-k="All" aria-pressed="true">All</button><button data-k="Movie" aria-pressed="false">Movies</button><button data-k="TV Show" aria-pressed="false">TV shows</button></div></header>
+<section class="kpis" id="kp"></section>
+<div class="grid">
+<div class="p w7"><h2>Titles added per year</h2><small>Movies vs TV shows, 2015 to 2021 (2021 is partial)</small><div id="c1"></div></div>
+<div class="p w5"><h2>Movies vs TV shows</h2><small>Share of the full catalog</small><div id="c2"></div></div>
+<div class="p"><h2>Top producing countries</h2><small>Titles per country; a title can list several</small><div id="c3"></div></div>
+<div class="p"><h2>Most common genres</h2><small>Titles per genre listing</small><div id="c4"></div></div>
+<div class="p"><h2>Ratings</h2><small>Eight most common maturity ratings</small><div id="c5"></div></div>
+<div class="p"><h2>Movie runtime</h2><small>Minutes, 20-minute bins (movies only)</small><div id="c6"></div></div>
+</div></main>
+<script>
+const D={"All": {"n": 8807, "nc": 123, "top": "TV-MA", "ctry": [["United States", 3690], ["India", 1046], ["United Kingdom", 806], ["Canada", 445], ["France", 393], ["Japan", 318], ["Spain", 232], ["South Korea", 231], ["Germany", 226], ["Mexico", 169]], "gen": [["International Movies", 2752], ["Dramas", 2427], ["Comedies", 1674], ["International TV Shows", 1351], ["Documentaries", 869], ["Action & Adventure", 859], ["TV Dramas", 763], ["Independent Movies", 756], ["Children & Family Movies", 641], ["Romantic Movies", 616]], "rat": [["TV-MA", 3207], ["TV-14", 2160], ["TV-PG", 863], ["R", 799], ["PG-13", 490], ["TV-Y7", 334], ["TV-Y", 307], ["PG", 287]], "k4": ["98 min", "Median movie runtime"]}, "Movie": {"n": 6131, "nc": 118, "top": "TV-MA", "ctry": [["United States", 2752], ["India", 962], ["United Kingdom", 534], ["Canada", 319], ["France", 303], ["Germany", 182], ["Spain", 171], ["Japan", 119], ["China", 114], ["Mexico", 111]], "gen": [["International Movies", 2752], ["Dramas", 2427], ["Comedies", 1674], ["Documentaries", 869], ["Action & Adventure", 859], ["Independent Movies", 756], ["Children & Family Movies", 641], ["Romantic Movies", 616], ["Thrillers", 577], ["Music & Musicals", 375]], "rat": [["TV-MA", 2062], ["TV-14", 1427], ["R", 797], ["TV-PG", 540], ["PG-13", 490], ["PG", 287], ["TV-Y7", 139], ["TV-Y", 131]], "k4": ["98 min", "Median movie runtime"]}, "TV Show": {"n": 2676, "nc": 66, "top": "TV-MA", "ctry": [["United States", 938], ["United Kingdom", 272], ["Japan", 199], ["South Korea", 170], ["Canada", 126], ["France", 90], ["India", 84], ["Taiwan", 70], ["Australia", 66], ["Spain", 61]], "gen": [["International TV Shows", 1351], ["TV Dramas", 763], ["TV Comedies", 581], ["Crime TV Shows", 470], ["Kids' TV", 451], ["Docuseries", 395], ["Romantic TV Shows", 370], ["Reality TV", 255], ["British TV Shows", 253], ["Anime Series", 176]], "rat": [["TV-MA", 1145], ["TV-14", 733], ["TV-PG", 323], ["TV-Y7", 195], ["TV-Y", 176], ["TV-G", 94], ["NR", 5], ["R", 2]], "k4": ["67%", "Single-season shows"]}, "years": [2015, 2016, 2017, 2018, 2019, 2020, 2021], "ym": [56, 253, 839, 1237, 1424, 1284, 993], "yt": [26, 176, 349, 412, 592, 595, 505], "rt": [170, 288, 592, 2156, 1724, 770, 271, 108, 49], "rl": ["<40", "40", "60", "80", "100", "120", "140", "160", "180+"]};let cur='All';
+const $=i=>document.getElementById(i),f=n=>n.toLocaleString('en-US'),e=s=>String(s).replace(/&/g,'&amp;');
+function hbar(id,it,lw,cls,first){const mx=it[0][1],W=600-lw-60;$(id).innerHTML=`<svg viewBox="0 0 600 ${it.length*36+4}" role="img" aria-label="Bar chart">`+it.map(([n,v],i)=>`<g><title>${e(n)}: ${f(v)}</title><text x="${lw-8}" y="${i*36+24}" text-anchor="end">${e(n)}</text><rect class="${i==0&&first?'r':cls}" x="${lw}" y="${i*36+6}" width="${Math.max(2,v/mx*W)}" height="24" rx="3"/><text x="${lw+v/mx*W+8}" y="${i*36+24}" class="m">${f(v)}</text></g>`).join('')+'</svg>'}
+function col(id,v,l,sl,bw,cls,hi){const mx=Math.max(...v);$(id).innerHTML=`<svg viewBox="0 0 600 300" role="img" aria-label="Column chart"><line class="ln" x1="0" y1="250" x2="600" y2="250"/>`+v.map((x,i)=>{const h=x/mx*205,X=i*sl+(sl-bw)/2;return `<g><title>${e(l[i])}: ${f(x)}</title><rect class="${(hi?x==mx:i==0)?'r':cls}" x="${X}" y="${250-h}" width="${bw}" height="${h}" rx="3"/><text x="${X+bw/2}" y="${244-h}" text-anchor="middle" class="m">${f(x)}</text><text x="${X+bw/2}" y="276" text-anchor="middle">${e(l[i])}</text></g>`}).join('')+'</svg>'}
+function line(){const Y=D.years,xs=i=>50+i*72,ys=v=>270-v/1500*240,S=[[D.ym,'r','Movie','Movies'],[D.yt,'a','TV Show','TV shows']];
+let s='<svg viewBox="0 0 600 310" role="img" aria-label="Line chart">'+[0,500,1000,1500].map(v=>`<line class="ln" x1="46" x2="520" y1="${ys(v)}" y2="${ys(v)}"/><text x="38" y="${ys(v)+5}" text-anchor="end" class="m">${f(v)}</text>`).join('')+Y.map((y,i)=>`<text x="${xs(i)}" y="296" text-anchor="middle" class="m">${y}</text>`).join('');
+S.forEach(([v,c,k,n])=>{const o=(cur=='All'||cur==k)?1:.2,col=c=='r'?'var(--red)':'var(--am)';s+=`<g opacity="${o}"><polyline fill="none" stroke="${col}" stroke-width="3.5" stroke-linejoin="round" points="${v.map((x,i)=>xs(i)+','+ys(x)).join(' ')}"/>`+v.map((x,i)=>`<circle cx="${xs(i)}" cy="${ys(x)}" r="5" fill="${col}"><title>${n} ${Y[i]}: ${f(x)}</title></circle>`).join('')+`<text x="${xs(6)+12}" y="${ys(v[6])+5}" style="font-weight:600">${n}</text></g>`});$('c1').innerHTML=s+'</svg>'}
+function donut(){const m=D.All.n?6131:0,t=2676,N=m+t,C=2*Math.PI*90;$('c2').innerHTML=`<svg viewBox="0 0 400 260" role="img" aria-label="Donut chart: 69.6% movies, 30.4% TV shows"><circle cx="120" cy="130" r="90" fill="none" stroke="var(--am)" stroke-width="40"/><circle cx="120" cy="130" r="90" fill="none" stroke="var(--red)" stroke-width="40" stroke-dasharray="${m/N*C} ${C}" transform="rotate(-90 120 130)"/><text x="120" y="136" text-anchor="middle" style="font:700 26px 'Space Grotesk'">${f(N)}</text><rect x="240" y="100" width="16" height="16" class="r"/><text x="264" y="114">Movies ${f(m)}</text><rect x="240" y="140" width="16" height="16" class="a"/><text x="264" y="154">TV ${f(t)}</text></svg>`}
+function render(){const d=D[cur];$('kp').innerHTML=[[f(d.n),'Titles'],[d.nc,'Countries'],[d.top,'Most common rating'],d.k4].map(([a,b])=>`<div class="k"><b>${e(a)}</b><span>${b}</span></div>`).join('');
+line();hbar('c3',d.ctry,128,'b',1);hbar('c4',d.gen,190,'a',0);col('c5',d.rat.map(x=>x[1]),d.rat.map(x=>x[0]),75,50,'b',0);}
+donut();col('c6',D.rt,D.rl,54.5,48,'b',1);render();
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+</script></body></html>
